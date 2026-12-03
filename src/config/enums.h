@@ -121,6 +121,7 @@ public:
   char SubscribeTEMP[100] ="none";    // NOSONAR
   bool restart;
   bool dimmer_on_off = true;
+  bool dimmer_on_off_start = true;
   /// @brief  // Somme des 3 charges déclarées dans la page web
   int charge = 1000;
   /// @brief  // Puissance de la charge 1 déclarée dans la page web
@@ -205,7 +206,9 @@ public:
     auto PublishSubscribeTEMP = doc["SubscribeTEMP"].as<String>();
     strlcpy(SubscribeTEMP, PublishSubscribeTEMP.c_str(), sizeof(SubscribeTEMP));
 
-    dimmer_on_off = doc["dimmer_on_off"] | 1;
+    // as<bool>() accepte true/false ET 0/1 ; "| true" renverrait true si la valeur stockée est un int
+    dimmer_on_off = doc["dimmer_on_off"].isNull() ? true : doc["dimmer_on_off"].as<bool>();
+    dimmer_on_off_start = dimmer_on_off; // initialisation de dimmer_on_off_start avec la valeur de dimmer_on_off
     HA = doc["HA"] | true;
     JEEDOM = doc["JEEDOM"] | true;
     DOMOTICZ = doc["DOMOTICZ"] | true;
@@ -261,7 +264,7 @@ public:
     doc["mode"] = mode;
     doc["SubscribePV"] = SubscribePV;
     doc["SubscribeTEMP"] = SubscribeTEMP;
-    doc["dimmer_on_off"] = dimmer_on_off;
+    doc["dimmer_on_off"] = dimmer_on_off_start;
     doc["charge"] = charge;
     doc["HA"] = HA;
     doc["JEEDOM"] = JEEDOM;

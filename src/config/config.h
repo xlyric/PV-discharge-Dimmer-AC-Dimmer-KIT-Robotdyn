@@ -1,8 +1,8 @@
 #ifndef CONFIG
 #define CONFIG
 
-#define VERSION "Version 20261101"
-#define FS_RELEASE "20261101" // date de la release
+#define VERSION "Version 20261203"
+#define FS_RELEASE "20261203" // date de la release
 
 // nom de l'environnement platformio utilisé pour la compilation (défini dans platformio.ini)
 #ifndef BUILD_ENV

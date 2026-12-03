@@ -424,7 +424,7 @@ const App = {
               </div>
               <div class="form-group">
                 <label>${this.t('form.start_state')}</label>
-                <select class="form-control" id="dimmer_on_off">
+                <select class="form-control" id="dimmer_on_off_start">
                   <option value="1">${this.t('form.opt_on')}</option>
                   <option value="0">${this.t('form.opt_off')}</option>
                 </select>
@@ -456,14 +456,15 @@ const App = {
         const el = document.getElementById(key);
         if (el) {
           if (el.type === 'checkbox') el.checked = config[key];
+          else if (typeof config[key] === 'boolean') el.value = config[key] ? '1' : '0';
           else el.value = config[key];
         }
       }
 
       // ON/OFF button
       const onoffBtn = document.getElementById('btn-onoff');
-      onoffBtn.textContent = this.t('dash.dimmer_status', { state: state.onoff ? this.t('state.on') : this.t('state.off') });
-      onoffBtn.className = 'btn btn-sm ' + (state.onoff ? 'btn-success' : 'btn-danger');
+      onoffBtn.textContent = this.t('dash.dimmer_status', { state: config.dimmer_on_off ? this.t('state.on') : this.t('state.off') });
+      onoffBtn.className = 'btn btn-sm ' + (config.dimmer_on_off ? 'btn-success' : 'btn-danger');
 
       // Dallas info from state
       this.updateConfigDallas(state);
@@ -498,7 +499,7 @@ const App = {
     if (form && !form.checkValidity()) { form.reportValidity(); return; }
     const fields = ['maxtemp', 'mintemp', 'startingpow', 'minpow', 'maxpow', 'child',
       'SubscribePV', 'SubscribeTEMP', 'charge1', 'charge2', 'charge3',
-      'DALLAS', 'dimmername', 'trigger'];
+      'DALLAS', 'dimmername', 'trigger', 'dimmer_on_off_start'];
     const params = new URLSearchParams();
     fields.forEach(f => {
       const el = document.getElementById(f);

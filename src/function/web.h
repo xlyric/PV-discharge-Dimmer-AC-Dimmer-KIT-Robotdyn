@@ -595,6 +595,10 @@ void call_pages() {
       config.dimmer_on_off = val("dimmer_on_off").toInt();
       if (!AP && mqtt_config.mqtt) { device_dimmer_on_off.sendInt(config.dimmer_on_off);}
     }
+    if (has("dimmer_on_off_start")) {
+      // état au démarrage uniquement : ne touche pas à l'état courant ni au MQTT
+      config.dimmer_on_off_start = val("dimmer_on_off_start").toInt();
+    }
     if (has("mqttuser")) { val("mqttuser").toCharArray(mqtt_config.username,50); }
     if (has("mqttpassword")) {
       val("mqttpassword").toCharArray(mqtt_config.password,50);
@@ -803,6 +807,7 @@ String getconfig() {
   doc["SubscribePV"] = config.SubscribePV;
   doc["SubscribeTEMP"] = config.SubscribeTEMP;
   doc["dimmer_on_off"] = config.dimmer_on_off;
+  doc["dimmer_on_off_start"] = config.dimmer_on_off_start;
   doc["charge"] = config.charge;
   doc["DALLAS"] = config.DALLAS;
   doc["dimmername"] = config.say_my_name;
